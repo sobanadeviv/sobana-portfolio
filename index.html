@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sobana Devi V | Data Science Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg-dark: #08080a;
+  --card-bg: rgba(20, 20, 25, 0.85);
+  --neon-cyan: #00f2fe;
+  --neon-purple: #7000ff;
+  --text-dim: #94a3b8;
+  --glass-border: rgba(255, 255, 255, 0.08);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; scroll-behavior:smooth; }
+
+body {
+  background: var(--bg-dark);
+  color:#e2e8f0;
+  font-family:'Inter', sans-serif;
+  line-height:1.7;
+  overflow-x:hidden;
+}
+
+.container {
+  max-width:1150px;
+  margin:0 auto;
+  padding:0 40px;
+}
+
+/* ================= NAVIGATION ================= */
+nav {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:40px 0;
+  border-bottom:1px solid var(--glass-border);
+}
+
+.logo {
+  font-weight:800;
+  letter-spacing:4px;
+  font-size:1.3rem;
+  font-family:'Fira Code';
+  color:#fff;
+}
+
+.nav-links { display:flex; gap:45px; }
+
+.nav-links a {
+  font-size:0.75rem;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  color:var(--text-dim);
+  text-decoration:none;
+  font-family:'Fira Code';
+  transition:0.3s ease;
+}
+
+.nav-links a span { color:var(--neon-cyan); margin-right:6px; }
+.nav-links a:hover { color:#fff; text-shadow:0 0 10px var(--neon-cyan); }
+
+/* ================= HERO SECTION ================= */
+.hero {
+  padding:110px 0;
+  display:flex;
+  align-items:center;
+  gap:90px;
+}
+
+.hero-content {
+  flex:1.4;
+  animation:fadeUp 0.8s ease forwards;
+}
+
+.hero-image-container {
+  flex:1;
+  display:flex;
+  justify-content:flex-end;
+  animation:fadeUp 1.1s ease forwards;
+}
+
+.tech-frame {
+  position:relative;
+  width:320px;
+  height:480px;
+  background:linear-gradient(135deg,var(--neon-cyan),var(--neon-purple));
+  padding:2px;
+  border-radius:4px;
+  box-shadow:0 0 50px rgba(0,242,254,0.18);
+  transition:0.4s ease;
+}
+
+.tech-frame:hover {
+  box-shadow:0 0 70px rgba(0,242,254,0.35);
+  transform: scale(1.02);
+}
+
+.tech-frame img {
+  width:100%;
+  height:100%;
+  object-fit:cover; /* This fixes the 784x1184 image stretching */
+  border-radius:2px;
+  display: block;
+}
+
+.tech-frame::before {
+  
+  position:absolute;
+  top:-28px;
+  left:0;
+  font-family:'Fira Code';
+  font-size:0.65rem;
+  color:var(--neon-cyan);
+}
+
+h1 {
+  font-size:4rem;
+  font-weight:800;
+  line-height:1.1;
+  margin:20px 0;
+  color:#fff;
+}
+
+.subtitle {
+  color:var(--neon-purple);
+  font-weight:600;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.tagline {
+  font-size:1.05rem;
+  color:var(--text-dim);
+  max-width:550px;
+  margin-bottom:45px;
+}
+
+/* ================= BUTTONS ================= */
+.btn {
+  padding:16px 32px;
+  font-weight:700;
+  font-size:0.8rem;
+  font-family:'Fira Code';
+  text-transform:uppercase;
+  text-decoration:none;
+  letter-spacing:2px;
+  border:1px solid var(--neon-cyan);
+  color:var(--neon-cyan);
+  transition:0.3s ease;
+  display:inline-block;
+}
+
+.btn:hover {
+  background:var(--neon-cyan);
+  color:#000;
+  box-shadow:0 0 20px var(--neon-cyan);
+}
+
+/* ================= GRIDS & CARDS ================= */
+section { padding:110px 0; }
+
+.section-head h2 {
+  font-size:1.4rem;
+  text-transform:uppercase;
+  letter-spacing:5px;
+  margin-bottom:60px;
+  display:flex;
+  align-items:center;
+}
+
+.section-head h2 span { color:var(--neon-cyan); margin-right:15px; font-family:'Fira Code'; }
+
+.grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:30px; }
+.grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:30px; }
+
+.card {
+  background:var(--card-bg);
+  padding:35px;
+  border:1px solid var(--glass-border);
+  backdrop-filter:blur(10px);
+  transition:0.3s ease;
+}
+
+.card:hover {
+  border-color:var(--neon-purple);
+  transform:translateY(-8px);
+  box-shadow:0 0 20px rgba(112,0,255,0.15);
+}
+
+.card h3 { color:#fff; margin-bottom:15px; font-size:1.05rem; letter-spacing:1px; }
+
+.skill-tag {
+  display:inline-block;
+  padding:6px 12px;
+  background:rgba(112,0,255,0.1);
+  border:1px solid rgba(112,0,255,0.2);
+  color:#fff;
+  font-size:0.7rem;
+  margin:6px 4px 0 0;
+  font-family:'Fira Code';
+}
+
+/* ================= TIMELINE ================= */
+.timeline-item {
+  margin-bottom:35px;
+  padding-left:20px;
+  border-left:1px solid var(--neon-purple);
+  position:relative;
+}
+
+.timeline-item::after {
+  content:'';
+  position:absolute;
+  left:-5px;
+  top:0;
+  width:9px;
+  height:9px;
+  background:var(--neon-purple);
+  border-radius:50%;
+}
+
+.timeline-date { font-family:'Fira Code'; font-size:0.75rem; color:var(--neon-cyan); font-weight:bold; }
+
+/* ================= FOOTER ================= */
+footer { padding:80px 0; text-align:center; border-top:1px solid var(--glass-border); margin-top: 50px;}
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(40px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+@media (max-width:900px) {
+  .hero { flex-direction:column-reverse; text-align:center; gap:60px; }
+  .hero-image-container { justify-content:center; }
+  .nav-links { display:none; }
+  h1 { font-size:3rem; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<nav>
+  <div class="logo">SOBANA</div>
+  <div class="nav-links">
+    <a href="#about"><span>01.</span> About</a>
+    <a href="#skills"><span>02.</span> Skills</a>
+    <a href="#projects"><span>03.</span> Projects</a>
+    <a href="#contact"><span>04.</span> Contact</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-content">
+    <p style="color:var(--neon-cyan); font-family:'Fira Code';"></p>
+    <h1>Sobana Devi V</h1>
+    <p class="subtitle">Data Science Engineer | Python | SQL</p>
+    <p class="tagline">
+      Computer Science Engineering graduate with hands-on experience in Python development and data-driven problem solving. 
+      Focused on building predictive models and extracting actionable insights.
+    </p>
+    <a href="#projects" class="btn">Initialize_Portfolio</a>
+  </div>
+
+  <div class="hero-image-container">
+    <div class="tech-frame">
+      <img src="profile.jpg" alt="Sobana Devi V">
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="section-head"><h2><span>01.</span> About_Me</h2></div>
+  <div class="grid-2">
+      <div class="card">
+          <p>I am a Computer Science Engineering graduate with a strong foundation in Python, SQL, and backend development. I specialize in turning raw data into predictive models and automated solutions.</p>
+          <br>
+          <p>My technical journey includes building REST APIs with Django and working on complex hardware-software integration projects using Arduino and IoT protocols.</p>
+      </div>
+      <div class="card">
+          <h3 style="margin-bottom: 20px;">Linguistic_Profile</h3>
+          <div style="display:flex; justify-content: space-between; margin-bottom: 10px;">
+              <span style="font-family:'Fira Code';">English</span><span style="color:var(--neon-cyan)">Professional</span>
+          </div>
+          <div style="display:flex; justify-content: space-between; margin-bottom: 10px;">
+              <span style="font-family:'Fira Code';">Tamil</span><span style="color:var(--neon-cyan)">Native</span>
+          </div>
+          <div style="display:flex; justify-content: space-between;">
+              <span style="font-family:'Fira Code';">Korean</span><span style="color:var(--neon-cyan)">Intermediate</span>
+          </div>
+      </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-head"><h2><span>02.</span> Technical_Skills</h2></div>
+  <div class="grid-3">
+    <div class="card">
+      <h3>Programming</h3>
+      <div class="skill-tag">Python</div> <div class="skill-tag">SQL</div> 
+      <div class="skill-tag">C Language</div> <div class="skill-tag">HTML/CSS</div>
+    </div>
+    <div class="card">
+      <h3>Data Science</h3>
+      <div class="skill-tag">Pandas</div> <div class="skill-tag">NumPy</div> 
+      <div class="skill-tag">Scikit-learn</div> <div class="skill-tag">EDA</div>
+      <div class="skill-tag">ML Regression</div>
+    </div>
+    <div class="card">
+      <h3>Development</h3>
+      <div class="skill-tag">Django</div> <div class="skill-tag">REST API</div> 
+      <div class="skill-tag">Git/GitHub</div> <div class="skill-tag">IoT/Arduino</div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-head"><h2><span>03.</span> Project_Deployments</h2></div>
+  <div class="grid-3">
+    <div class="card">
+      <p style="font-family:'Fira Code'; font-size: 0.7rem; color: var(--neon-purple)">[DATA_SCIENCE]</p>
+      <h3>Salary Prediction</h3>
+      <p>A regression model built on 89K StackOverflow records to predict developer salaries based on specific attributes.</p>
+      <div style="margin-top: 15px;"><span class="skill-tag">Scikit-learn</span></div>
+    </div>
+
+    <div class="card">
+      <p style="font-family:'Fira Code'; font-size: 0.7rem; color: var(--neon-purple)">[ANALYSIS]</p>
+      <h3>Retail Data Analysis</h3>
+      <p>Analysis of retail datasets to identify seasonal sales patterns and revenue trends via SQL and Python.</p>
+      <div style="margin-top: 15px;"><span class="skill-tag">Matplotlib</span></div>
+    </div>
+
+    <div class="card">
+      <p style="font-family:'Fira Code'; font-size: 0.7rem; color: var(--neon-purple)">[CYBER_SEC]</p>
+      <h3>Intrusion Detection</h3>
+      <p>Implemented logic-based detection for suspicious patterns and network activity using Python scripts.</p>
+      <div style="margin-top: 15px;"><span class="skill-tag">Python</span></div>
+    </div>
+
+    <div class="card">
+      <p style="font-family:'Fira Code'; font-size: 0.7rem; color: var(--neon-purple)">[EMBEDDED]</p>
+      <h3>Bore-well Rescue</h3>
+      <p>Designed an Arduino-based monitoring system for managing emergency rescue operations in bore-wells.</p>
+      <div style="margin-top: 15px;"><span class="skill-tag">Arduino</span></div>
+    </div>
+
+    <div class="card">
+      <p style="font-family:'Fira Code'; font-size: 0.7rem; color: var(--neon-purple)">[RENEWABLE]</p>
+      <h3>Solar Tracking</h3>
+      <p>Automation system that maximizes solar energy efficiency by tracking the sun's position via light sensors.</p>
+      <div style="margin-top: 15px;"><span class="skill-tag">IoT</span></div>
+    </div>
+
+    <div class="card">
+      <p style="font-family:'Fira Code'; font-size: 0.7rem; color: var(--neon-purple)">[SOFTWARE]</p>
+      <h3>Restaurant Mgmt</h3>
+      <p>Backend-focused management system for handling orders, inventory, and database operations.</p>
+      <div style="margin-top: 15px;"><span class="skill-tag">Python</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-head"><h2><span>04.</span> Transmission_Log</h2></div>
+  <div class="grid-2">
+      <div>
+          <div class="timeline-item">
+              <span class="timeline-date">CURRENT</span>
+              <h3>Python Developer</h3>
+              <p style="font-family:'Fira Code'; font-size: 0.8rem; color: var(--neon-cyan)">INGOGSOLUTION</p>
+              <p style="font-size: 0.85rem; color: var(--text-dim);">Focused on Django development, API logic, and automation.</p>
+          </div>
+          <div class="timeline-item">
+              <span class="timeline-date">2020 - 2024</span>
+              <h3>B.E. Computer Science</h3>
+              <p style="font-family:'Fira Code'; font-size: 0.8rem; color: var(--neon-cyan)">Sri Krishna College of Technology</p>
+              <p style="font-size: 0.85rem; color: var(--text-dim);">Graduated with an 8.4 CGPA.</p>
+          </div>
+      </div>
+      <div class="card" style="text-align: center;">
+        <p style="font-family:'Fira Code'; color: var(--neon-cyan); margin-bottom: 20px;">// CONTACT_ESTABLISHED</p>
+        <h2 style="color:#fff;">Connect</h2>
+        <p style="margin-bottom: 20px;">Salem, India | +91 9500617817</p>
+        <p style="font-size: 1.1rem; color: #fff; margin-bottom: 30px; font-weight: 800;">sobanadevivenkat@gmail.com</p>
+        <a href="mailto:sobanadevivenkat@gmail.com" class="btn">Send_Email</a>
+      </div>
+  </div>
+</section>
+
+<footer style="padding:110px 0; text-align:center; border-top:1px solid var(--glass-border);">
+  <p style="font-family:'Fira Code'; color: var(--neon-cyan); margin-bottom: 25px; letter-spacing: 2px;">// EXTERNAL_LINKS</p>
+  
+  <div style="margin-bottom: 40px; display: flex; justify-content: center; gap: 30px;">
+    <a href="https://linkedin.com/in/sobana-devi-9615b233" class="social-link">LINKEDIN</a>
+    <a href="#" class="social-link">GITHUB</a>
+  </div>
+
+  <p style="font-size: 0.75rem; color: #64748b; letter-spacing: 2px; opacity: 0.6;">
+    © 2026 SOBANA DEVI V | PORTFOLIO_BUILD_V2.1
+  </p>
+</footer>
+
+<style>
+/* Add this to your <style> section to make the links pop */
+.social-link {
+  color: var(--neon-cyan);
+  text-decoration: none;
+  font-family: 'Fira Code';
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  padding: 10px 20px;
+  border: 1px solid rgba(0, 242, 254, 0.2);
+  transition: 0.4s ease;
+}
+
+.social-link:hover {
+  background: rgba(0, 242, 254, 0.1);
+  color: #fff;
+  border-color: var(--neon-cyan);
+  text-shadow: 0 0 10px var(--neon-cyan);
+  box-shadow: inset 0 0 10px rgba(0, 242, 254, 0.2);
+  transform: translateY(-3px);
+}
+</style>
+
+</div>
+
+</body>
+</html>
